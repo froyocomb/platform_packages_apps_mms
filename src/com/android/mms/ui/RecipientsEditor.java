@@ -96,14 +96,14 @@ public class RecipientsEditor extends RecipientEditTextView {
         addTextChangedListener(new TextWatcher() {
             private Annotation[] mAffected;
 
-            @Override
+            
             public void beforeTextChanged(CharSequence s, int start,
                     int count, int after) {
                 mAffected = ((Spanned) s).getSpans(start, start + count,
                         Annotation.class);
             }
 
-            @Override
+            
             public void onTextChanged(CharSequence s, int start,
                     int before, int after) {
                 if (before == 0 && after == 1) {    // inserting a character
@@ -116,7 +116,7 @@ public class RecipientsEditor extends RecipientEditTextView {
                 }
             }
 
-            @Override
+            
             public void afterTextChanged(Editable s) {
                 if (mAffected != null) {
                     for (Annotation a : mAffected) {
@@ -128,14 +128,14 @@ public class RecipientsEditor extends RecipientEditTextView {
         });
 
         setDropdownChipLayouter(new DropdownChipLayouter(LayoutInflater.from(context), context) {
-            @Override
+            
             protected int getItemLayoutResId() {
                 return R.layout.mms_chips_recipient_dropdown_item;
             }
         });
     }
 
-    @Override
+    
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
         super.onItemClick(parent, view, position, id);
 
@@ -148,7 +148,7 @@ public class RecipientsEditor extends RecipientEditTextView {
         mOnSelectChipRunnable = onSelectChipRunnable;
     }
 
-    @Override
+    
     public boolean enoughToFilter() {
         if (!super.enoughToFilter()) {
             return false;
@@ -310,7 +310,7 @@ public class RecipientsEditor extends RecipientEditTextView {
         return off;
     }
 
-    @Override
+    
     public boolean onTouchEvent(MotionEvent ev) {
         final int action = ev.getAction();
         final int x = (int) ev.getX();
@@ -323,7 +323,7 @@ public class RecipientsEditor extends RecipientEditTextView {
         return super.onTouchEvent(ev);
     }
 
-    @Override
+    
     protected ContextMenuInfo getContextMenuInfo() {
         if ((mLongPressedPosition >= 0)) {
             Spanned text = getText();
@@ -396,7 +396,7 @@ public class RecipientsEditor extends RecipientEditTextView {
     private class RecipientsEditorTokenizer
             implements MultiAutoCompleteTextView.Tokenizer {
 
-        @Override
+        
         public int findTokenStart(CharSequence text, int cursor) {
             int i = cursor;
             char c;
@@ -416,7 +416,7 @@ public class RecipientsEditor extends RecipientEditTextView {
             return i;
         }
 
-        @Override
+        
         public int findTokenEnd(CharSequence text, int cursor) {
             int i = cursor;
             int len = text.length();
@@ -433,7 +433,7 @@ public class RecipientsEditor extends RecipientEditTextView {
             return len;
         }
 
-        @Override
+        
         public CharSequence terminateToken(CharSequence text) {
             int i = text.length();
 
