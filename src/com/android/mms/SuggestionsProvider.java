@@ -107,6 +107,14 @@ public class SuggestionsProvider extends android.content.ContentProvider {
             }
         }
 
+    @Override
+    public int getType(int column) {
+        if (mDatabaseCursor != null) {
+            return mDatabaseCursor.getType(column);
+        }
+        return Cursor.FIELD_TYPE_STRING;
+    }
+
         public int getCount() {
             return mRows.size();
         }

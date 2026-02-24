@@ -283,6 +283,42 @@ extends ActivityInstrumentationTestCase2<ComposeMessageActivity> {
             return null;
         }
 
+	@Override
+    	public View getActionView() {
+            return null;
+    	}
+    
+    	@Override
+    	public MenuItem setActionView(View view) {
+            return this;
+    	}
+    
+    	@Override
+    	public MenuItem setActionView(int resId) {
+            return this;
+    	}
+    
+    	@Override
+    	public void setShowAsAction(int actionEnum) {
+        // TODO Auto-generated method stub
+        }
+    
+    	public MenuItem setShowAsActionFlags(int actionEnum) {
+            return this;
+    	}
+    
+    	public boolean expandActionView() {
+            return false;
+    	}
+    
+    	public boolean collapseActionView() {
+            return false;
+    	}
+    
+    	public boolean isActionViewExpanded() {
+            return false;
+    	}
+
     }
 
     private abstract class MessageRunnable implements Runnable {
